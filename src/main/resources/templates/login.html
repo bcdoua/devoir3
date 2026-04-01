@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Connexion</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/webjars/bootstrap/4.3.1/css/bootstrap.min.css}" />
+    <script th:src="@{/webjars/jquery/3.5.1/jquery.min.js}"></script>
+    <script th:src="@{/webjars/bootstrap/4.3.1/js/bootstrap.min.js}"></script>
+    <style>
+        body { background-color: #fff0f5; }
+        .card { border: none; border-radius: 15px; box-shadow: 0 4px 15px rgba(244, 167, 185, 0.3); }
+        .card-header { background-color: #f4a7b9; color: white; border-radius: 15px 15px 0 0 !important; font-weight: bold; }
+        .form-control { border-radius: 10px; border: 1px solid #f4a7b9; }
+        label { color: #c2185b; font-weight: 500; }
+        .btn-primary { background-color: #aec6f5 !important; border-color: #aec6f5 !important; color: #1a3a6e !important; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div th:replace="~{template :: menu}"></div>
+    <div class="container mt-5">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-header">Connexion</div>
+                <div class="card-body">
+                    <form th:action="@{/login}" method="post">
+                        <div class="form-group">
+                            <label>Utilisateur :</label>
+                            <input type="text" name="username" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Mot de passe :</label>
+                            <input type="password" name="password" class="form-control" />
+                        </div>
+                        <button class="btn btn-primary mt-2">Connexion</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

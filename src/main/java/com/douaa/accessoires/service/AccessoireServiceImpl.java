@@ -1,13 +1,17 @@
 package com.douaa.accessoires.service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
+import org.modelmapper.ModelMapper;
+import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import com.douaa.accessoires.dto.AccessoireDTO;
 import com.douaa.accessoires.entities.Accessoire;
 import com.douaa.accessoires.entities.Couleur;
 import com.douaa.accessoires.repos.AccessoireRepository;
@@ -15,9 +19,15 @@ import com.douaa.accessoires.repos.CouleurRepository;
 
 @Service
 public class AccessoireServiceImpl implements AccessoireService {
-    
+
     @Autowired
     private AccessoireRepository accessoireRepository;
+
+    @Autowired
+    CouleurRepository couleurRepository;
+
+    @Autowired
+    ModelMapper modelMapper;
 
     @Override
     public Accessoire saveAccessoire(Accessoire a) {
@@ -89,10 +99,39 @@ public class AccessoireServiceImpl implements AccessoireService {
         Pageable pageable = PageRequest.of(page, size);
         return accessoireRepository.findAll(pageable);
     }
-    @Autowired 
-    CouleurRepository couleurRepository; 
-   @Override 
-    public List<Couleur> getAllCouleurs() { 
-     return couleurRepository.findAll(); 
-    } 
+
+    @Override
+    public List<Couleur> getAllCouleurs() {
+        return couleurRepository.findAll();
+    }
+
+    @Override
+    public AccessoireDTO convertEntityToDto(Accessoire accessoire) {
+        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.LOOSE);
+        AccessoireDTO dto = modelMapper.map(accessoire, AccessoireDTO.class);
+        return dto;
+    }
+
+    @Override
+    public Accessoire convertDtoToEntity(AccessoireDTO dto) {
+        Accessoire accessoire = modelMapper.map(dto, Accessoire.class);
+        return accessoire;
+    }
+
+    @Override
+    public AccessoireDTO saveAccessoireDTO(AccessoireDTO dto) {
+        return convertEntityToDto(accessoireRepository.save(convertDtoToEntity(dto)));
+    }
+
+    @Override
+    public AccessoireDTO updateAccessoireDTO(AccessoireDTO dto) {
+        return convertEntityToDto(accessoireRepository.save(convertDtoToEntity(dto)));
+    }
+
+    @Override
+    public List<AccessoireDTO> getAllAccessoiresDTO() {
+        return accessoireRepository.findAll().stream()
+            .map(this::convertEntityToDto)
+            .collect(Collectors.toList());
+    }
 }

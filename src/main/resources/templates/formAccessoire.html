@@ -2,104 +2,143 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-	<meta charset="utf-8">
-	<title>Gestion des Accessoires</title>
+    <meta charset="utf-8">
+    <title>Gestion des Accessoires</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/webjars/bootstrap/4.3.1/css/bootstrap.min.css}" />
+    <script th:src="@{/webjars/jquery/3.5.1/jquery.min.js}"></script>
+    <script th:src="@{/webjars/bootstrap/4.3.1/js/bootstrap.min.js}"></script>
 
-	<link rel="stylesheet" type="text/css" th:href="@{/webjars/bootstrap/4.3.1/css/bootstrap.min.css}" />
-	<script th:src="@{/webjars/jquery/3.5.1/jquery.min.js}"></script>
-	<script th:src="@{/webjars/bootstrap/4.3.1/js/bootstrap.min.js}"></script>
+    <style>
+        body {
+            background-color: #fff0f5;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(244, 167, 185, 0.3);
+        }
+
+        .card-header {
+            background-color: #f4a7b9;
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #f4a7b9;
+        }
+
+        .form-control:focus {
+            border-color: #f4a7b9;
+            box-shadow: 0 0 5px rgba(244, 167, 185, 0.5);
+        }
+
+        label {
+            color: #c2185b;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background-color: #aec6f5 !important;
+            border-color: #aec6f5 !important;
+            color: #1a3a6e !important;
+            border-radius: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: #7ea8f0 !important;
+        }
+
+        .text-danger {
+            font-size: 0.85rem;
+        }
+    </style>
 </head>
 
 <body>
 
-	<div th:replace="~{template :: menu}"></div>
+    <div th:replace="~{template :: menu}"></div>
 
-	<div class="container mt-5">
+    <div class="container mt-5">
 
-		<div class="card">
+        <div class="card">
 
-			<div class="card-header" th:if="${mode=='new'}">
-				Ajout des Accessoires
-			</div>
+            <div class="card-header" th:if="${mode=='new'}">
+                Ajout des Accessoires
+            </div>
 
-			<div class="card-header" th:if="${mode=='edit'}">
-				Modification des Accessoires
-			</div>
+            <div class="card-header" th:if="${mode=='edit'}">
+                Modification des Accessoires
+            </div>
 
-			<div class="card-body">
+            <div class="card-body">
 
-				<form th:action="@{saveAccessoire}" method="post" th:object="${accessoire}">
+                <form th:action="@{saveAccessoire}" method="post" th:object="${accessoire}">
 
-					<!-- ID caché -->
-					<div class="form-group">
-						<input type="hidden" name="codeAcc" th:value="*{codeAcc}" />
-					</div>
+                    <!-- ID caché -->
+                    <div class="form-group">
+                        <input type="hidden" name="codeAcc" th:value="*{codeAcc}" />
+                    </div>
 
-					<!-- DESIGNATION -->
-					<div class="form-group">
-						<label class="control-label">Désignation :</label>
-						<input type="text" name="designation" class="form-control" th:value="*{designation}" />
-						<span th:errors="*{designation}" class="text-danger"></span>
-					</div>
+                    <!-- DESIGNATION -->
+                    <div class="form-group">
+                        <label class="control-label">Désignation :</label>
+                        <input type="text" name="designation" class="form-control" th:value="*{designation}" />
+                        <span th:errors="*{designation}" class="text-danger"></span>
+                    </div>
 
-					<!-- TARIF -->
-					<div class="form-group">
-						<label class="control-label">Tarif :</label>
-						<input type="text" name="tarif" class="form-control" th:value="*{tarif}" />
-						<span th:errors="*{tarif}" class="text-danger"></span>
-					</div>
+                    <!-- TARIF -->
+                    <div class="form-group">
+                        <label class="control-label">Tarif :</label>
+                        <input type="text" name="tarif" class="form-control" th:value="*{tarif}" />
+                        <span th:errors="*{tarif}" class="text-danger"></span>
+                    </div>
 
-					<!-- DATE -->
-					<div class="form-group">
-						<label class="control-label">Date d'ajout :</label>
-						<input type="date" name="dateAjout" class="form-control" th:value="*{dateAjout}" />
-						<span th:errors="*{dateAjout}" class="text-danger"></span>
-					</div>
-					<!-- COULEUR -->
+                    <!-- DATE -->
+                    <div class="form-group">
+                        <label class="control-label">Date d'ajout :</label>
+                        <input type="date" name="dateAjout" class="form-control"
+                            th:value="${accessoire.dateAjout != null ? #dates.format(accessoire.dateAjout, 'yyyy-MM-dd') : ''}" />
+                        <span th:errors="*{dateAjout}" class="text-danger"></span>
+                    </div>
 
-					<div class="form-group">
+                    <!-- COULEUR -->
+                    <div class="form-group">
+                        <label class="control-label">Couleur :</label>
 
-						<label class="control-label">Couleur :</label>
+                        <select name="couleur" class="form-control" th:value="${accessoire.couleur.idCoul}"
+                            th:if="${!#strings.isEmpty(accessoire.couleur)}">
+                            <option th:each="c:${couleurs}" th:value="${c.idCoul}" th:text="${c.nomCoul}"
+                                th:selected="${c.idCoul==accessoire.couleur.idCoul}">
+                            </option>
+                        </select>
 
-						<select name="couleur" class="form-control" th:value="${accessoire.couleur.idCoul}"
-							th:if="${!#strings.isEmpty(accessoire.couleur)}">
+                        <select name="couleur" class="form-control"
+                            th:if="${#strings.isEmpty(accessoire.couleur)}">
+                            <option th:each="c:${couleurs}" th:value="${c.idCoul}" th:text="${c.nomCoul}">
+                            </option>
+                        </select>
+                    </div>
 
-							<option th:each="c:${couleurs}" th:value="${c.idCoul}" th:text="${c.nomCoul}"
-								th:selected="${c.idCoul==accessoire.couleur.idCoul}">
-							</option>
+                    <!-- BOUTON -->
+                    <div>
+                        <button type="submit" class="btn btn-primary">
+                            Valider
+                        </button>
+                    </div>
 
-						</select>
+                </form>
 
-						<select name="couleur" class="form-control" th:if="${#strings.isEmpty(accessoire.couleur)}">
+            </div>
 
-							<option th:each="c:${couleurs}" th:value="${c.idCoul}" th:text="${c.nomCoul}">
-							</option>
+        </div>
 
-						</select>
-
-					</div>
-
-					<!-- BOUTON -->
-
-					<div>
-
-						<button type="submit" class="btn btn-primary">
-
-							Valider
-
-						</button>
-
-					</div>
-
-				</form>
-
-			</div>
-
-		</div>
-
-	</div>
+    </div>
 
 </body>
 
 </html>
-```

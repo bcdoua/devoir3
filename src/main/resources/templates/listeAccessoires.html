@@ -1,155 +1,134 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
 
 <head>
 	<meta charset="utf-8">
 	<title>Liste des Accessoires</title>
+	<link rel="stylesheet" type="text/css" th:href="@{/webjars/bootstrap/4.3.1/css/bootstrap.min.css}" />
+	<script th:src="@{/webjars/jquery/3.5.1/jquery.min.js}"></script>
+	<script th:src="@{/webjars/bootstrap/4.3.1/js/bootstrap.min.js}"></script>
 
-	<link rel="stylesheet" type="text/css" href="webjars/bootstrap/4.3.1/css/bootstrap.min.css" />
+	<style>
+		body {
+			background-color: #fff0f5;
+		}
 
-	<script src="webjars/jquery/3.5.1/jquery.min.js"></script>
-	<script src="webjars/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+		.card {
+			border: none;
+			border-radius: 15px;
+			box-shadow: 0 4px 15px rgba(244, 167, 185, 0.3);
+		}
 
+		.card-header {
+			background-color: #f4a7b9;
+			color: white;
+			border-radius: 15px 15px 0 0 !important;
+			font-weight: bold;
+			font-size: 1.1rem;
+		}
+
+		.table thead tr {
+			background-color: #fce4ec;
+			color: #c2185b;
+		}
+
+		.table tbody tr:nth-child(odd) {
+			background-color: #fff9fb;
+		}
+
+		.table tbody tr:nth-child(even) {
+			background-color: #fdf6f0;
+		}
+
+		.table tbody tr:hover {
+			background-color: #fce4ec;
+			transition: 0.2s;
+		}
+
+		.btn-success {
+			background-color: #b5ead7 !important;
+			border-color: #b5ead7 !important;
+			color: #2d6a4f !important;
+		}
+
+		.btn-success:hover {
+			background-color: #81c9a8 !important;
+		}
+
+		.btn-danger {
+			background-color: #ffb3ba !important;
+			border-color: #ffb3ba !important;
+			color: #7b0000 !important;
+		}
+
+		.btn-danger:hover {
+			background-color: #ff8591 !important;
+		}
+
+		.btn-primary {
+			background-color: #aec6f5 !important;
+			border-color: #aec6f5 !important;
+			color: #1a3a6e !important;
+		}
+
+		.nav-pills .btn {
+			background-color: #ffd6e7;
+			color: #c2185b;
+			margin: 2px;
+			border-radius: 20px;
+		}
+	</style>
 </head>
 
 <body>
 
-	<!-- Barre de navigation -->
-
-	<nav class="navbar navbar-expand-sm bg-dark navbar-dark">
-
-		<a class="navbar-brand" href="#">
-			Gestion Accessoires
-		</a>
-
-		<ul class="navbar-nav">
-
-			<li class="nav-item">
-				<a class="nav-link" th:href="@{ListeAccessoires}">
-					Home
-				</a>
-			</li>
-
-			<li class="nav-item dropdown">
-
-				<a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
-
-					Accessoires
-
-				</a>
-
-				<div class="dropdown-menu">
-
-					<a class="dropdown-item" th:href="@{showCreate}">
-
-						Ajouter
-
-					</a>
-
-				</div>
-
-			</li>
-
-		</ul>
-
-	</nav>
-
-	<!-- Contenu -->
+	<div th:replace="~{template :: menu}"></div>
 
 	<div class="container mt-5">
-
 		<div class="card">
-
-			<div class="card-header">
-				Liste des Accessoires
-			</div>
-
+			<div class="card-header">Liste des Accessoires</div>
 			<div class="card-body">
-
 				<table class="table table-striped">
-
 					<thead>
-
 						<tr>
-
 							<th>ID</th>
 							<th>Désignation</th>
 							<th>Tarif</th>
 							<th>Date d'ajout</th>
 							<th>Couleur</th>
-							<th>Actions</th>
-
+							<th sec:authorize="hasAuthority('ADMIN')">Actions</th>
 						</tr>
-
 					</thead>
-
 					<tbody>
-
 						<tr th:each="a:${accessoires.content}">
-
 							<td th:text="${a.codeAcc}"></td>
-
 							<td th:text="${a.designation}"></td>
-
 							<td th:text="${a.tarif}"></td>
 							<td th:text="${#dates.format(a.dateAjout, 'dd/MM/yyyy')}"></td>
-
-							<!-- Couleur -->
-
-							<td th:if="${!#strings.isEmpty(a.couleur)}" th:text="${a.couleur.nomCoul}">
-							</td>
-
-							<td th:if="${#strings.isEmpty(a.couleur)}" th:text="${'Pas de Couleur'}">
-							</td>
-
-							<!-- Actions -->
-
-							<td>
-
-								<a class="btn btn-success btn-sm" th:href="@{modifierAccessoire(id=${a.codeAcc})}">
-
-									Editer
-
-								</a>
-
+							<td th:if="${!#strings.isEmpty(a.couleur)}" th:text="${a.couleur.nomCoul}"></td>
+							<td th:if="${#strings.isEmpty(a.couleur)}" th:text="${'Pas de Couleur'}"></td>
+							<td sec:authorize="hasAuthority('ADMIN')">
+								<a class="btn btn-success btn-sm"
+									th:href="@{/modifierAccessoire(id=${a.codeAcc})}">Editer</a>
 								<a class="btn btn-danger btn-sm"
 									onclick="return confirm('Etes-vous sûr de vouloir supprimer cet accessoire ?')"
-									th:href="@{supprimerAccessoire(id=${a.codeAcc}, page=${currentPage}, size=${size})}">
-
-									Supprimer
-
-								</a>
-
+									th:href="@{/supprimerAccessoire(id=${a.codeAcc}, page=${currentPage}, size=${size})}">Supprimer</a>
 							</td>
-
 						</tr>
-
 					</tbody>
-
 				</table>
 
-				<!-- Pagination -->
-
 				<ul class="nav nav-pills">
-
 					<li th:each="page,status:${pages}">
-
 						<a th:class="${status.index == currentPage ? 'btn btn-primary' : 'btn'}"
-							th:href="@{ListeAccessoires(page=${status.index}, size=${size})}" th:text="${status.index}">
-
-						</a>
-
+							th:href="@{/ListeAccessoires(page=${status.index}, size=${size})}"
+							th:text="${status.index}"></a>
 					</li>
-
 				</ul>
-
 			</div>
-
 		</div>
-
 	</div>
 
 </body>
 
 </html>
-```

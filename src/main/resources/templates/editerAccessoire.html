@@ -1,76 +1,119 @@
-```html
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-	<meta charset="utf-8">
-	<title>Modifier Accessoire</title>
+    <meta charset="utf-8">
+    <title>Modifier Accessoire</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/webjars/bootstrap/4.3.1/css/bootstrap.min.css}" />
+    <script th:src="@{/webjars/jquery/3.5.1/jquery.min.js}"></script>
+    <script th:src="@{/webjars/bootstrap/4.3.1/js/bootstrap.min.js}"></script>
 
-	<link rel="stylesheet" type="text/css" href="/webjars/bootstrap/4.3.1/css/bootstrap.min.css" />
+    <style>
+        body {
+            background-color: #fff0f5;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(244, 167, 185, 0.3);
+        }
+
+        .card-header {
+            background-color: #b5ead7;
+            color: #2d6a4f;
+            border-radius: 15px 15px 0 0 !important;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #b5ead7;
+        }
+
+        .form-control:focus {
+            border-color: #b5ead7;
+            box-shadow: 0 0 5px rgba(181, 234, 215, 0.5);
+        }
+
+        label {
+            color: #2d6a4f;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background-color: #fdfd96 !important;
+            border-color: #fdfd96 !important;
+            color: #5a5a00 !important;
+            border-radius: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: #f0f000 !important;
+        }
+
+        .text-danger {
+            font-size: 0.85rem;
+        }
+    </style>
 </head>
 
 <body>
 
-	<div th:replace="template"></div>
+    <div th:replace="~{template :: menu}"></div>
 
-	<div class="container mt-5">
+    <div class="container mt-5">
 
-		<div class="card">
+        <div class="card">
 
-			<div class="card-header">
-				Modifier Accessoire
-			</div>
+            <div class="card-header">
+                Modifier Accessoire
+            </div>
 
-			<div class="card-body">
+            <div class="card-body">
 
-				<form th:action="@{updateAccessoire}" method="post">
+                <form th:action="@{updateAccessoire}" method="post">
 
-					<div class="form-group">
-						<label hidden>ID Accessoire :</label>
+                    <div class="form-group">
+                        <input type="hidden" name="codeAcc" th:value="${accessoire.codeAcc}" />
+                    </div>
 
-						<input type="hidden" name="codeAcc" class="form-control" th:value="${accessoire.codeAcc}" />
-					</div>
+                    <div class="form-group">
+                        <label class="control-label">Désignation :</label>
+                        <input type="text" name="designation" class="form-control"
+                            th:value="${accessoire.designation}" />
+                        <span th:errors="${accessoire.designation}" class="text-danger"></span>
+                    </div>
 
-					<div class="form-group">
-						<label class="control-label">Désignation :</label>
+                    <div class="form-group">
+                        <label class="control-label">Tarif :</label>
+                        <input type="text" name="tarif" class="form-control"
+                            th:value="${accessoire.tarif}" />
+                        <span th:errors="${accessoire.tarif}" class="text-danger"></span>
+                    </div>
 
-						<input type="text" name="designation" class="form-control"
-							th:value="${accessoire.designation}" />
+                    <div class="form-group">
+                        <label class="control-label">Date Ajout :</label>
+                        <input type="date" name="date" class="form-control"
+                            th:value="${accessoire.dateAjout}" />
+                        <span th:errors="${accessoire.dateAjout}" class="text-danger"></span>
+                    </div>
 
-						<span th:errors="${accessoire.designation}" class="text-danger"></span>
-					</div>
+                    <div>
+                        <button type="submit" class="btn btn-primary">
+                            Valider
+                        </button>
+                    </div>
 
-					<div class="form-group">
-						<label class="control-label">Tarif :</label>
+                </form>
 
-						<input type="text" name="tarif" class="form-control" th:value="${accessoire.tarif}" />
+            </div>
 
-						<span th:errors="${accessoire.tarif}" class="text-danger"></span>
-					</div>
+        </div>
 
-					<div class="form-group">
-						<label class="control-label">Date Ajout :</label>
-
-						<input type="date" name="date" class="form-control" th:value="${accessoire.dateAjout}" />
-
-						<span th:errors="${accessoire.dateAjout}" class="text-danger"></span>
-					</div>
-
-					<div>
-						<button type="submit" class="btn btn-primary">
-							Valider
-						</button>
-					</div>
-
-				</form>
-
-			</div>
-
-		</div>
-
-	</div>
+    </div>
 
 </body>
 
 </html>
-```

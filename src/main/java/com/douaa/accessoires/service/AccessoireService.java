@@ -2,6 +2,7 @@ package com.douaa.accessoires.service;
 
 import java.util.List;
 
+import com.douaa.accessoires.dto.AccessoireDTO;
 import com.douaa.accessoires.entities.Accessoire;
 import com.douaa.accessoires.entities.Couleur;
 import org.springframework.data.domain.Page;
@@ -22,4 +23,9 @@ public interface AccessoireService {
     List<Accessoire> trierAccessoiresDesignationsTarif();
     Page<Accessoire> getAllAccessoiresParPage(int page, int size);
     List<Couleur> getAllCouleurs();
+    AccessoireDTO convertEntityToDto(Accessoire accessoire);
+    Accessoire convertDtoToEntity(AccessoireDTO accessoireDTO);
+    AccessoireDTO saveAccessoireDTO(AccessoireDTO a);
+    AccessoireDTO updateAccessoireDTO(AccessoireDTO a);
+    List<AccessoireDTO> getAllAccessoiresDTO();
 }

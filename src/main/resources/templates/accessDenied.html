@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <title>Accès refusé</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/webjars/bootstrap/4.3.1/css/bootstrap.min.css}" />
+    <script th:src="@{/webjars/jquery/3.5.1/jquery.min.js}"></script>
+    <script th:src="@{/webjars/bootstrap/4.3.1/js/bootstrap.min.js}"></script>
+
+    <style>
+        body { background-color: #fff0f5; }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(244, 167, 185, 0.3);
+            margin-top: 50px;
+        }
+        .card-body { text-align: center; padding: 40px; }
+        h3 { color: #c2185b; }
+    </style>
+</head>
+
+<body>
+
+    <div th:replace="~{template :: menu}"></div>
+
+    <div class="container mt-5">
+        <div class="card">
+            <div class="card-body">
+                <h3> Vous n'êtes pas autorisé à accéder à cette page.</h3>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

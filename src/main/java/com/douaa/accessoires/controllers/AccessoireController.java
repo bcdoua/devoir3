@@ -19,6 +19,9 @@ public class AccessoireController {
 
     @Autowired
     AccessoireService accessoireService;
+    public String error() {
+        return "accessDenied";
+    }
 
     @RequestMapping("/ListeAccessoires")
     public String listeAccessoires(ModelMap modelMap,
@@ -41,7 +44,7 @@ public class AccessoireController {
     }
 
     @RequestMapping("/saveAccessoire")
-    public String saveAccessoire(@Valid @ModelAttribute("accessoire") Accessoire accessoire, 
+    public String saveAccessoire(@Valid @ModelAttribute("accessoire") Accessoire accessoire,
             BindingResult bindingResult, ModelMap modelMap) {
         if (bindingResult.hasErrors()) {
             modelMap.addAttribute("couleurs", accessoireService.getAllCouleurs());
@@ -51,6 +54,7 @@ public class AccessoireController {
         accessoireService.saveAccessoire(accessoire);
         return ("redirect:/ListeAccessoires");
     }
+
     @RequestMapping("/supprimerAccessoire")
     public String supprimerAccessoire(@RequestParam("id") Long id, ModelMap modelMap,
             @RequestParam(name="page", defaultValue="0") int page,
